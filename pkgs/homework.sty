@@ -839,6 +839,9 @@
 %%% Equation hyperreferences
 \NewDocumentCommand\eqhref{m}{\hyperref[#1]{\eqref{#1}}}
 
+%%% Environment to allow breaks
+\NewDocumentEnvironment{dbreaks}{}{\allowdisplaybreaks}{}
+
 %%% Theorem-Like Environments
 \cs_new:Npn \__homework_newtheorem:nn #1 #2 {
   \newtheorem{#1}{#2}
