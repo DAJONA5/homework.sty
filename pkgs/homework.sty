@@ -1267,8 +1267,8 @@
 \NewDocumentCommand\nhcrpa{e{^_}}{\centernot{\xleftarrow[\IfValueT{#2}{#2}]{\IfValueT{#1}{#1}}}}
 \NewDocumentCommand\rlim{e{^_} m m}{\ensuremath{#3 \aprch^{#1}_{#2} {#4}}}
 \NewDocumentCommand\nrlim{e{^_} m m}{\ensuremath{#3 \naprch^{#1}_{#2} {#4}}}
-\NewDocumentCommand\flim{e{^_} m m}{\lim\limits^{\IfValueT{#1}{#1}}_{\IfValueT{#2}{#2}} #3 = #4}
-\NewDocumentCommand\nflim{e{^_} m m}{\lim\limits^{\IfValueT{#1}{#1}}_{\IfValueT{#2}{#2}} #3 {\neq} #4}
+\NewDocumentCommand\flim{e{^_} m m}{\lim^{\IfValueT{#1}{#1}}_{\IfValueT{#2}{#2}} #3 = #4}
+\NewDocumentCommand\nflim{e{^_} m m}{\lim^{\IfValueT{#1}{#1}}_{\IfValueT{#2}{#2}} #3 {\neq} #4}
 \ExplSyntaxOn
 
 \NewCommandCopy\limes{\__homework_lim:wwnn}
@@ -1319,6 +1319,9 @@
 
 %% Opposite of \to
 \NewDocumentCommand\from{}{\leftarrow}
+
+\cs_set_eq:NN \__homework_oldlim: \lim
+\RenewDocumentCommand\lim{}{\__homework_oldlim:\limits}
 
 \cs_set_eq:NN \__homework_oldlimsup: \limsup
 \cs_set_eq:NN \__homework_oldvarlimsup: \varlimsup
