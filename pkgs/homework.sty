@@ -496,7 +496,7 @@
   \babelprovide[onchar=fonts~ letters]{english}
 }
 
-\str_if_eq:nnF \l__homework_parskipoptions_tl { false } {
+\str_if_eq:onF \l__homework_parskipoptions_tl { false } {
   \RequirePackage[\l__homework_parskipoptions_tl]{parskip}
 }
 
