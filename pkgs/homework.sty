@@ -1456,6 +1456,14 @@
   \end{proof}
 }
 
+%% induct** --- like `induct*', but without the proof wrapper.
+\NewDocumentEnvironment{induct**}{}{
+  \cs_set:Npn \bc {\emph{\basecasename}.~}
+  \cs_set:Npn \ind {\emph{\indcasename}.~}
+  \cs_set:Npn \ih {\ihname}
+  \cs_set:Npn \pih {\emph{\pihname}.~}
+}{}
+
 %%% Algorithm Utilities %%%
 %% End a comment
 \newcommand\CmtEnd{$\lhd$}
